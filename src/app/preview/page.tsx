@@ -1,105 +1,189 @@
 "use client";
 
-import React, { useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Code, Save, Eye, Download, Menu, ArrowLeft, Sun, Moon } from "lucide-react";
+import { useState } from 'react';
+import { Card } from '@/components/ui/card';
+import { ScrollArea } from '@/components/ui/scroll-area';
+import { Badge } from '@/components/ui/badge';
+import { 
+  Layout, 
+  Type, 
+  Image, 
+  Play, 
+  MousePointer, 
+  Mail, 
+  CreditCard, 
+  MessageCircle, 
+  BarChart3, 
+  Calendar, 
+  Users,
+  Navigation,
+  AlignJustify,
+  Sidebar as SidebarIcon,
+  Sparkles,
+  Square,
+  Video,
+  ShoppingCart,
+  Share2,
+  Database,
+  Settings
+} from 'lucide-react';
+
+const componentCategories = [
+  {
+    name: 'Layout',
+    icon: Layout,
+    color: 'from-blue-500 to-cyan-500',
+    components: [
+      { name: 'Header', icon: AlignJustify, description: 'Top navigation bar' },
+      { name: 'Navigation', icon: Navigation, description: 'Menu navigation' },
+      { name: 'Footer', icon: Square, description: 'Bottom section' },
+      { name: 'Sidebar', icon: SidebarIcon, description: 'Side panel' },
+      { name: 'Container', icon: Layout, description: 'Content wrapper' }
+    ]
+  },
+  {
+    name: 'Content',
+    icon: Type,
+    color: 'from-green-500 to-emerald-500',
+    components: [
+      { name: 'Hero Section', icon: Sparkles, description: 'Main banner area' },
+      { name: 'Text Block', icon: Type, description: 'Rich text content' },
+      { name: 'Image', icon: Image, description: 'Single image' },
+      { name: 'Video Player', icon: Video, description: 'Embedded video' },
+      { name: 'Gallery', icon: Image, description: 'Image collection' }
+    ]
+  },
+  {
+    name: 'Interactive',
+    icon: MousePointer,
+    color: 'from-purple-500 to-pink-500',
+    components: [
+      { name: 'Button', icon: MousePointer, description: 'Call to action' },
+      { name: 'Contact Form', icon: Mail, description: 'Form fields' },
+      { name: 'Modal', icon: Square, description: 'Popup dialog' },
+      { name: 'Tabs', icon: Layout, description: 'Tabbed content' },
+      { name: 'Accordion', icon: Layout, description: 'Collapsible sections' }
+    ]
+  },
+  {
+    name: 'E-Commerce',
+    icon: ShoppingCart,
+    color: 'from-orange-500 to-red-500',
+    components: [
+      { name: 'Pricing Table', icon: CreditCard, description: 'Pricing plans' },
+      { name: 'Checkout Form', icon: CreditCard, description: 'Payment form' },
+      { name: 'Product Card', icon: ShoppingCart, description: 'Product display' },
+      { name: 'Cart', icon: ShoppingCart, description: 'Shopping cart' }
+    ]
+  },
+  {
+    name: 'Social',
+    icon: Share2,
+    color: 'from-teal-500 to-blue-500',
+    components: [
+      { name: 'Comments', icon: MessageCircle, description: 'Comment section' },
+      { name: 'Social Share', icon: Share2, description: 'Share buttons' },
+      { name: 'Testimonials', icon: Users, description: 'Customer reviews' },
+      { name: 'Team Members', icon: Users, description: 'Team showcase' }
+    ]
+  },
+  {
+    name: 'Data',
+    icon: BarChart3,
+    color: 'from-indigo-500 to-purple-500',
+    components: [
+      { name: 'Charts', icon: BarChart3, description: 'Data visualization' },
+      { name: 'Calendar', icon: Calendar, description: 'Date picker' },
+      { name: 'Table', icon: Database, description: 'Data table' },
+      { name: 'Stats', icon: BarChart3, description: 'Key metrics' }
+    ]
+  },
+  {
+    name: 'Utility',
+    icon: Settings,
+    color: 'from-gray-500 to-slate-500',
+    components: [
+      { name: 'Divider', icon: Layout, description: 'Section separator' },
+      { name: 'Spacer', icon: Square, description: 'Empty space' },
+      { name: 'Embed', icon: Play, description: 'Custom code' }
+    ]
+  }
+];
 
 export default function PreviewPage() {
-  const [projectName, setProjectName] = useState("My Project");
-  const [darkMode, setDarkMode] = useState(true);
-  const [lightBg, setLightBg] = useState(true);
+  const [activeCategory, setActiveCategory] = useState('Layout');
 
-  const handleBackToBuilder = () => {
-    window.location.href = "/builder";
-  };
-
-  const handleDeploy = () => {
-    alert("Deploying project...");
-  };
-
-  const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-  };
-
-  const toggleLightBg = () => {
-    setLightBg(!lightBg);
+  const handleDragStart = (e: React.DragEvent, componentName: string) => {
+    e.dataTransfer.setData('text/plain', componentName);
+    e.dataTransfer.effectAllowed = 'copy';
   };
 
   return (
-    <div className={darkMode ? "dark" : ""}>
-      <div className={`flex flex-col h-screen text-gray-900 dark:text-gray-100 ${
-        lightBg
-          ? "bg-gradient-to-b from-blue-50 via-blue-100 to-blue-200"
-          : "bg-gradient-to-b from-sky-50 via-sky-100 to-sky-200"
-      }`}>
-        {/* Top Bar */}
-        <nav className="h-16 bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm border-b border-blue-200/50 flex items-center justify-between px-6 shadow-sm">
-          <div className="flex items-center gap-4">
-            <Button variant="ghost" size="sm" onClick={handleBackToBuilder} className="flex items-center gap-1">
-              <ArrowLeft className="w-4 h-4" />
-              Back to Builder
-            </Button>
-            <input
-              type="text"
-              value={projectName}
-              onChange={(e) => setProjectName(e.target.value)}
-              className="w-48 h-8 text-sm bg-white/50 dark:bg-gray-700 border border-blue-200 focus:border-blue-400 focus:ring-blue-400/20 rounded-md px-2"
-              placeholder="Project name"
-            />
-          </div>
-          <div className="flex items-center gap-3">
-            <Button size="sm" onClick={handleDeploy} className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white shadow-lg hover:shadow-xl transition-all duration-200">
-              <Download className="w-4 h-4 mr-2" />
-              Deploy
-            </Button>
-            <Button variant="ghost" size="sm" onClick={toggleDarkMode} className="text-gray-700 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-blue-900 rounded-md p-1">
-              {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={toggleLightBg} className="text-gray-700 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-blue-900 rounded-md p-1">
-              Light
-            </Button>
-            <Button variant="ghost" size="sm" className="text-gray-700 dark:text-gray-300 hover:bg-blue-100 dark:hover:bg-blue-900 rounded-md p-1">
-              <Menu className="w-5 h-5" />
-            </Button>
-          </div>
-        </nav>
-
-        {/* Main Content */}
-        <div className="flex flex-1 overflow-hidden">
-          {/* Left: Code Editor */}
-          <div className="w-1/2 bg-blue-50 dark:bg-gray-800 p-4 overflow-auto rounded-r-lg shadow-lg">
-            <h2 className="text-lg font-semibold mb-4">Code Editor</h2>
-            <pre className="bg-gray-200 dark:bg-gray-900 rounded-md p-4 h-full overflow-auto font-mono text-sm">
-{`// Example React component
-import React from 'react';
-
-export default function App() {
-  return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold">Hello from Code Guru Preview!</h1>
-      <p>This is a live preview of your generated frontend.</p>
-    </div>
-  );
-}
-`}
-            </pre>
-          </div>
-
-          {/* Right: Live Preview in Device Mockup */}
-          <div className="w-1/2 bg-blue-50 dark:bg-gray-900 p-4 flex flex-col items-center justify-center rounded-l-lg shadow-lg">
-            <h2 className="text-lg font-semibold mb-4">Live Preview</h2>
-            <div className="w-[375px] h-[667px] bg-black rounded-3xl shadow-xl relative overflow-hidden">
-              <div className="absolute top-4 left-1/2 transform -translate-x-1/2 w-20 h-1.5 bg-gray-700 rounded-full"></div>
-              <div className="absolute top-12 left-1/2 transform -translate-x-1/2 w-12 h-12 bg-gray-700 rounded-full"></div>
-              <div className="absolute inset-0 bg-white dark:bg-gray-800 p-6 overflow-auto">
-                <div className="text-gray-900 dark:text-gray-100">
-                  <h1 className="text-2xl font-bold mb-2">Hello from Code Guru Preview!</h1>
-                  <p>This is a live preview of your generated frontend.</p>
-                </div>
-              </div>
-            </div>
+    <div className="flex h-screen">
+      {/* Left Sidebar: Component Library */}
+      <div className="w-80 bg-white border-r border-gray-200 flex flex-col">
+        {/* Header */}
+        <div className="p-4 border-b border-gray-200">
+          <h2 className="font-semibold text-gray-900 mb-3">Components</h2>
+          {/* Category tabs */}
+          <div className="space-y-1">
+            {componentCategories.map((category) => (
+              <button
+                key={category.name}
+                onClick={() => setActiveCategory(category.name)}
+                className={`w-full flex items-center space-x-3 px-3 py-2 rounded-lg text-left transition-all ${
+                  activeCategory === category.name
+                    ? 'bg-gradient-to-r ' + category.color + ' text-white shadow-md'
+                    : 'text-gray-600 hover:bg-gray-100'
+                }`}
+              >
+                <category.icon className="w-4 h-4" />
+                <span className="text-sm font-medium">{category.name}</span>
+              </button>
+            ))}
           </div>
         </div>
+        {/* Components list */}
+        <ScrollArea className="flex-1">
+          <div className="p-4 space-y-3">
+            {componentCategories
+              .find(cat => cat.name === activeCategory)
+              ?.components.map((component) => (
+                <Card
+                  key={component.name}
+                  draggable
+                  onDragStart={(e) => handleDragStart(e, component.name)}
+                  className="p-4 cursor-grab active:cursor-grabbing hover:shadow-md transition-all border border-gray-200 hover:border-purple-300 group"
+                >
+                  <div className="flex items-start space-x-3">
+                    <div className={`p-2 rounded-lg bg-gradient-to-r ${
+                      componentCategories.find(cat => cat.name === activeCategory)?.color
+                    } text-white group-hover:scale-110 transition-transform`}>
+                      <component.icon className="w-4 h-4" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-medium text-gray-900 text-sm mb-1">{component.name}</h4>
+                      <p className="text-xs text-gray-500 leading-relaxed">{component.description}</p>
+                    </div>
+                  </div>
+                </Card>
+              ))}
+          </div>
+        </ScrollArea>
+      </div>
+
+      {/* Center Canvas */}
+      <div className="flex-1 bg-gray-50 p-6 overflow-auto relative">
+        <div className="border border-dashed border-gray-300 rounded-lg h-full bg-white shadow-inner">
+          <p className="text-gray-400 text-center mt-20">Drag components here to build your UI</p>
+        </div>
+      </div>
+
+      {/* Right Sidebar: Properties Panel */}
+      <div className="w-80 bg-white border-l border-gray-200 flex flex-col p-4">
+        <h3 className="font-semibold text-gray-900 mb-4">Properties</h3>
+        <p className="text-gray-500 text-sm">Select a component to edit its properties</p>
+        {/* Tabs for Style, Content, Advanced can be added here */}
       </div>
     </div>
   );

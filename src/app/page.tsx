@@ -1,5 +1,7 @@
-import Landing from "./landing/page";
+"use client";
+
+import DashboardPage from "./dashboard/page";
 
 export default function Home() {
-  return <Landing />;
+  return <DashboardPage />;
 }
